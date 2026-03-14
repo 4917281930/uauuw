@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Psy Artifact - Export PNG</title>
+<style>
+  body { margin: 0; background: #0a0a12; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; font-family: monospace; }
+  button { margin-top: 20px; padding: 12px 32px; background: #534AB7; color: #EEEDFE; border: none; border-radius: 8px; font-size: 15px; font-family: monospace; cursor: pointer; letter-spacing: 2px; }
+  button:hover { background: #7F77DD; }
+  p { color: #7F77DD; font-size: 12px; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<button onclick="downloadPNG()">DOWNLOAD PNG</button>
+<p>Click button to save as PNG</p>
+<script>
+const svgStr = `<svg width="680" height="680" viewBox="0 0 680 680" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0a12"/>
+      <stop offset="100%" stop-color="#10101e"/>
+    </linearGradient>
+    <linearGradient id="glowline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#534AB7" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#AFA9EC" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#534AB7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gold-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EF9F27"/>
+      <stop offset="100%" stop-color="#BA7517"/>
+    </linearGradient>
+    <linearGradient id="crystal-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#CECBF6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#534AB7" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect width="680" height="680" fill="url(#bg-grad)" rx="16"/>
+  <g opacity="0.07" stroke="#AFA9EC" stroke-width="0.5">
+    <line x1="0" y1="85" x2="680" y2="85"/><line x1="0" y1="170" x2="680" y2="170"/>
+    <line x1="0" y1="255" x2="680" y2="255"/><line x1="0" y1="340" x2="680" y2="340"/>
+    <line x1="0" y1="425" x2="680" y2="425"/><line x1="0" y1="510" x2="680" y2="510"/>
+    <line x1="0" y1="595" x2="680" y2="595"/>
+    <line x1="85" y1="0" x2="85" y2="680"/><line x1="170" y1="0" x2="170" y2="680"/>
+    <line x1="255" y1="0" x2="255" y2="680"/><line x1="340" y1="0" x2="340" y2="680"/>
+    <line x1="425" y1="0" x2="425" y2="680"/><line x1="510" y1="0" x2="510" y2="680"/>
+    <line x1="595" y1="0" x2="595" y2="680"/>
+  </g>
+  <g opacity="0.04" stroke="#7F77DD" stroke-width="0.5">
+    <line x1="0" y1="0" x2="680" y2="680"/><line x1="680" y1="0" x2="0" y2="680"/>
+    <line x1="170" y1="0" x2="680" y2="510"/><line x1="0" y1="170" x2="510" y2="680"/>
+  </g>
+  <polygon points="340,100 460,150 510,270 460,390 340,440 220,390 170,270 220,150" fill="url(#crystal-fill)" stroke="#7F77DD" stroke-width="1" opacity="0.6"/>
+  <polygon points="340,148 430,182 462,272 430,362 340,396 250,362 218,272 250,182" fill="none" stroke="#534AB7" stroke-width="0.8" opacity="0.5"/>
+  <polygon points="340,180 400,272 340,364 280,272" fill="url(#crystal-fill)" stroke="#AFA9EC" stroke-width="1.2" opacity="0.85"/>
+  <line x1="340" y1="180" x2="340" y2="364" stroke="#CECBF6" stroke-width="0.6" opacity="0.4"/>
+  <line x1="280" y1="272" x2="400" y2="272" stroke="#CECBF6" stroke-width="0.6" opacity="0.4"/>
+  <line x1="280" y1="272" x2="340" y2="180" stroke="#AFA9EC" stroke-width="0.8" opacity="0.55"/>
+  <line x1="400" y1="272" x2="340" y2="180" stroke="#AFA9EC" stroke-width="0.8" opacity="0.55"/>
+  <line x1="280" y1="272" x2="340" y2="364" stroke="#7F77DD" stroke-width="0.8" opacity="0.5"/>
+  <line x1="400" y1="272" x2="340" y2="364" stroke="#7F77DD" stroke-width="0.8" opacity="0.5"/>
+  <circle cx="340" cy="272" r="28" fill="#26215C" stroke="#AFA9EC" stroke-width="1.2" opacity="0.9"/>
+  <circle cx="340" cy="272" r="18" fill="#534AB7" opacity="0.7"/>
+  <circle cx="340" cy="272" r="9" fill="#EEEDFE" opacity="0.9"/>
+  <circle cx="340" cy="272" r="4" fill="url(#gold-grad)"/>
+  <g opacity="0.25" stroke="#EF9F27" stroke-width="0.8">
+    <line x1="340" y1="272" x2="170" y2="100"/><line x1="340" y1="272" x2="510" y2="100"/>
+    <line x1="340" y1="272" x2="170" y2="444"/><line x1="340" y1="272" x2="510" y2="444"/>
+    <line x1="340" y1="272" x2="80" y2="272"/><line x1="340" y1="272" x2="600" y2="272"/>
+  </g>
+  <g opacity="0.7">
+    <rect x="36" y="190" width="110" height="20" rx="3" fill="#26215C" stroke="#534AB7" stroke-width="0.5"/>
+    <text x="91" y="204" text-anchor="middle" font-family="monospace" font-size="9" fill="#CECBF6">0x4f9a2b1c</text>
+    <rect x="36" y="218" width="110" height="20" rx="3" fill="#26215C" stroke="#534AB7" stroke-width="0.5"/>
+    <text x="91" y="232" text-anchor="middle" font-family="monospace" font-size="9" fill="#CECBF6">0x8d73e5f2</text>
+    <rect x="36" y="246" width="110" height="20" rx="3" fill="#26215C" stroke="#534AB7" stroke-width="0.5"/>
+    <text x="91" y="260" text-anchor="middle" font-family="monospace" font-size="9" fill="#CECBF6">0x1c0b4a7e</text>
+    <rect x="36" y="274" width="110" height="20" rx="3" fill="#26215C" stroke="#534AB7" stroke-width="0.5"/>
+    <text x="91" y="288" text-anchor="middle" font-family="monospace" font-size="9" fill="#AFA9EC">0xd92f81b0</text>
+    <rect x="36" y="302" width="110" height="20" rx="3" fill="#26215C" stroke="#534AB7" stroke-width="0.5"/>
+    <text x="91" y="316" text-anchor="middle" font-family="monospace" font-size="9" fill="#CECBF6">0x5e3c9012</text>
+    <line x1="91" y1="210" x2="91" y2="218" stroke="#534AB7" stroke-width="1" stroke-dasharray="2 2"/>
+    <line x1="91" y1="238" x2="91" y2="246" stroke="#534AB7" stroke-width="1" stroke-dasharray="2 2"/>
+    <line x1="91" y1="266" x2="91" y2="274" stroke="#534AB7" stroke-width="1" stroke-dasharray="2 2"/>
+    <line x1="91" y1="294" x2="91" y2="302" stroke="#534AB7" stroke-width="1" stroke-dasharray="2 2"/>
+  </g>
+  <g opacity="0.7">
+    <rect x="534" y="190" width="110" height="20" rx="3" fill="#26215C" stroke="#534AB7" stroke-width="0.5"/>
+    <text x="589" y="204" text-anchor="middle" font-family="monospace" font-size="9" fill="#CECBF6">VERIFIED</text>
+    <rect x="534" y="218" width="110" height="20" rx="3" fill="#26215C" stroke="#0F6E56" stroke-width="0.5"/>
+    <text x="589" y="232" text-anchor="middle" font-family="monospace" font-size="9" fill="#5DCAA5">CONFIRMED</text>
+    <rect x="534" y="246" width="110" height="20" rx="3" fill="#26215C" stroke="#534AB7" stroke-width="0.5"/>
+    <text x="589" y="260" text-anchor="middle" font-family="monospace" font-size="9" fill="#CECBF6">ON-CHAIN</text>
+    <rect x="534" y="274" width="110" height="20" rx="3" fill="#26215C" stroke="#0F6E56" stroke-width="0.5"/>
+    <text x="589" y="288" text-anchor="middle" font-family="monospace" font-size="9" fill="#5DCAA5">IMMUTABLE</text>
+    <rect x="534" y="302" width="110" height="20" rx="3" fill="#26215C" stroke="#534AB7" stroke-width="0.5"/>
+    <text x="589" y="316" text-anchor="middle" font-family="monospace" font-size="9" fill="#CECBF6">TRANSPARENT</text>
+    <line x1="589" y1="210" x2="589" y2="218" stroke="#534AB7" stroke-width="1" stroke-dasharray="2 2"/>
+    <line x1="589" y1="238" x2="589" y2="246" stroke="#534AB7" stroke-width="1" stroke-dasharray="2 2"/>
+    <line x1="589" y1="266" x2="589" y2="274" stroke="#534AB7" stroke-width="1" stroke-dasharray="2 2"/>
+    <line x1="589" y1="294" x2="589" y2="302" stroke="#534AB7" stroke-width="1" stroke-dasharray="2 2"/>
+  </g>
+  <rect x="60" y="459" width="560" height="1" fill="url(#glowline)" opacity="0.7"/>
+  <text x="340" y="506" text-anchor="middle" font-family="monospace" font-size="22" font-weight="700" fill="#EEEDFE" letter-spacing="6">PROOF OF TRUTH</text>
+  <text x="340" y="534" text-anchor="middle" font-family="monospace" font-size="11" fill="#7F77DD" letter-spacing="3">VERIFIABLE WORK · TRANSPARENT ORIGIN</text>
+  <text x="340" y="564" text-anchor="middle" font-family="monospace" font-size="9" fill="#534AB7">SHA-256 · TIMESTAMP: 2025-03-15T01:36:00Z · PSY ARTIFACT #001</text>
+  <text x="340" y="580" text-anchor="middle" font-family="monospace" font-size="9" fill="#3C3489">INTEGRITY · CLARITY · ACCOUNTABILITY · TRUTH</text>
+  <g stroke="#534AB7" stroke-width="1" fill="none" opacity="0.5">
+    <path d="M36,36 L36,56 M36,36 L56,36"/>
+    <path d="M644,36 L624,36 M644,36 L644,56"/>
+    <path d="M36,644 L36,624 M36,644 L56,644"/>
+    <path d="M644,644 L644,624 M644,644 L624,644"/>
+  </g>
+  <circle cx="340" cy="100" r="4" fill="#AFA9EC" opacity="0.6"/>
+  <circle cx="460" cy="150" r="3" fill="#7F77DD" opacity="0.5"/>
+  <circle cx="510" cy="270" r="3" fill="#7F77DD" opacity="0.5"/>
+  <circle cx="460" cy="390" r="3" fill="#7F77DD" opacity="0.5"/>
+  <circle cx="340" cy="440" r="4" fill="#AFA9EC" opacity="0.6"/>
+  <circle cx="220" cy="390" r="3" fill="#7F77DD" opacity="0.5"/>
+  <circle cx="170" cy="270" r="3" fill="#7F77DD" opacity="0.5"/>
+  <circle cx="220" cy="150" r="3" fill="#7F77DD" opacity="0.5"/>
+</svg>`;
+
+const canvas = document.getElementById('c');
+canvas.width = 680;
+canvas.height = 680;
+const ctx = canvas.getContext('2d');
+const img = new Image();
+const blob = new Blob([svgStr], {type: 'image/svg+xml'});
+const url = URL.createObjectURL(blob);
+img.onload = () => { ctx.drawImage(img, 0, 0); URL.revokeObjectURL(url); };
+img.src = url;
+
+function downloadPNG() {
+  const link = document.createElement('a');
+  link.download = 'psy_artifact_verifiable_truth.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+</script>
+</body>
+</html>
